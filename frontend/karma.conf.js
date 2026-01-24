@@ -1,6 +1,6 @@
 // Karma configuration file, see link for more information
 // https://karma-runner.github.io/1.0/config/configuration-file.html
-// Esto es una prueba de vulnerabilidades del código..
+// Esto es una prueba de vulnerabilidades del código.
 
 module.exports = function (config) {
   config.set({
