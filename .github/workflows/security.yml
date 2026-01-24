@@ -23,6 +23,7 @@ jobs:
           snyk test --json > snyk-report.json || true
 
       - name: Show report exists
+        working-directory: ./frontend
         run: |
           ls -l snyk-report.json
 
