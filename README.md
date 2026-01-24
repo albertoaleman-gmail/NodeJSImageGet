@@ -1,4 +1,5 @@
 # Ionic 5 consuming NodeJS returning binary image
+# Lo he tomado como aplicación de prueba para análisis de vulnerabilidades con Snyk.
 
 In this example there is a NodeJS Express backend returning a binary image. The Ionic 5 frontend consumes the Get receiving that binary image.
 
