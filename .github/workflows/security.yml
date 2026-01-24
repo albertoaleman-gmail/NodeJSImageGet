@@ -18,7 +18,7 @@ jobs:
       - name: Run Snyk scan
         working-directory: ./frontend
         env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}   # token seguro desde GitHub Secrets
         run: |
           snyk test --json > snyk-report.json || true
 
