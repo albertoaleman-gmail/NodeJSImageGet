@@ -35,7 +35,7 @@ jobs:
       
       - name: Generate security fixes (txt)
         working-directory: ./frontend
-        run: python ../generate_security_fixes.py
+        run: python generate_security_fixes.py
 
       - name: Upload security fixes
         uses: actions/upload-artifact@v4
