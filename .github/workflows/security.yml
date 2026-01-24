@@ -48,6 +48,11 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Configure git
+        run: |
+          git config --global user.name "SmolAgent"
+          git config --global user.email "smolagent@bot.com"
+
       - name: Run Smolagent
         working-directory: ./frontend
         env:
