@@ -32,3 +32,13 @@ jobs:
         with:
           name: snyk-report
           path: ./frontend/snyk-report.json
+      
+      - name: Generate security fixes (txt)
+        working-directory: ./frontend
+        run: python ../generate_security_fixes.py
+
+      - name: Upload security fixes
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-fixes
+          path: ./frontend/security-fixes.txt
