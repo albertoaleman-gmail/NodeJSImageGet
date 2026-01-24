@@ -42,3 +42,14 @@ jobs:
         with:
           name: security-fixes
           path: ./frontend/security-fixes.txt
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.x"
+
+      - name: Run Smolagent
+        working-directory: ./frontend
+        env:
+          SMOLAGENT_TOKEN: ${{ secrets.SMOLAGENT_TOKEN }}   # token seguro desde GitHub Secrets
+        run: python run_smolagent.py
