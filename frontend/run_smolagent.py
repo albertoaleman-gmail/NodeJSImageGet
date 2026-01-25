@@ -2,6 +2,8 @@ import json
 import subprocess
 from pathlib import Path
 from datetime import datetime
+import os
+import sys
 
 # Configuración
 SECURITY_FIXES = Path("security-fixes.txt")
@@ -43,10 +45,14 @@ def main():
             package_old, _ = old.split("==")
             package_new, new_version = new.split("==")
             apply_fix(package_new, new_version, PACKAGE_JSON)
-    
+
+    # Ejecutar npm install y audit fix para transitivas
+    subprocess.run(["npm", "install"], cwd=BASE_DIR, check=True)
+    subprocess.run(["npm", "audit", "fix"], cwd=BASE_DIR, check=True)
+  
     # Commit y push
     subprocess.run(["git", "add", PACKAGE_JSON], check=True)
-
+  
     result = subprocess.run(["git", "diff", "--cached", "--quiet"])
     if result.returncode == 1:
       # Hay cambios, hacemos commit
