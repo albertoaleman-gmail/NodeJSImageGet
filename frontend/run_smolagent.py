@@ -46,10 +46,15 @@ def main():
     
     # Commit y push
     subprocess.run(["git", "add", PACKAGE_JSON], check=True)
-    subprocess.run(["git", "commit", "-m", "Smolagent: actualizar dependencias según security-fixes.txt"], check=True)
-    subprocess.run(["git", "push", "-u", "origin", branch_name], check=True)
-    
-    print(f"✔ Cambios aplicados en rama {branch_name}")
+
+    result = subprocess.run(["git", "diff", "--cached", "--quiet"])
+    if result.returncode == 1:
+      # Hay cambios, hacemos commit
+      subprocess.run(["git", "commit", "-m", "Smolagent: actualizar dependencias según security-fixes.txt"], check=True)
+      subprocess.run(["git", "push", "-u", "origin", branch_name], check=True)
+      print(f"✔ Cambios aplicados en rama {branch_name}")
+    else:
+      print("⚠ No hay cambios para commitear")
 
 if __name__ == "__main__":
     main()
