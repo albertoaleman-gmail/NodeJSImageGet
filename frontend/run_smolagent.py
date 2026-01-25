@@ -5,7 +5,7 @@ from datetime import datetime
 
 # Configuración
 SECURITY_FIXES = Path("security-fixes.txt")
-PACKAGE_JSON = Path("../package.json")
+PACKAGE_JSON = Path("package.json")
 
 def apply_fix(package, new_version, package_json_path):
     # Leer package.json
