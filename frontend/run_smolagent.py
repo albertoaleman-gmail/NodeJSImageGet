@@ -41,7 +41,7 @@ def main():
         for line in f:
             if "," not in line:
                 continue
-            old, new = line.strip().split(",")
+            old, new = [part.strip() for part in line.strip().split(",")]
             package_old, _ = old.split("==")
             package_new, new_version = new.split("==")
             apply_fix(package_new, new_version, PACKAGE_JSON)
